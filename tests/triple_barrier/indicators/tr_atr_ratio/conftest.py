@@ -27,6 +27,9 @@ def load_data() -> pd.DataFrame:
             names=COLUMN_NAMES,
             parse_dates=True
             )
+    df["time"] = pd.to_datetime(df["time"])
+    df.set_index(["time"], inplace=True)
+    df.sort_index(inplace=True)
     return df
 
     

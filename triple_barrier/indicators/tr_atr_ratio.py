@@ -1,7 +1,35 @@
 import pandas as pd
+import numpy as np
 
 
-def trange(price: pd.Series) -> pd.Series:
-    raise NotImplementedError
+ATR_PERIOD: int = 14
 
+def true_range(*,
+        high: pd.Series,
+        low: pd.Series,
+        close: pd.Series
+        ) -> pd.Series:
+
+    max_hc_1 = pd.concat([high, close.shift(1)], axis=1).max(axis=1)
+    min_lc_1 = pd.concat([low, close.shift(1)], axis=1).min(axis=1)
+    true_range_value = max_hc_1 - min_lc_1
+
+    return true_range_value
+
+
+def atr(*,
+        high: pd.Series,
+        low: pd.Series,
+        close: pd.Series,
+        period: int = ATR_PERIOD
+        ) -> pd.Series:
+    
+    tr = true_range(high=high, low=low, close=close).to_numpy(dtype=float)
+    atr = np.full(len(tr), np.nan)
+    if len(tr) > period:
+        atr[period] = tr[1: period + 1].mean()
+        for i in range(period + 1, len(tr)):
+            atr[i] =  ((period - 1) * atr[i - 1] + tr[i])/period
+
+    return pd.Series(atr, index=high.index)
 
