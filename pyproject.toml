@@ -3,7 +3,7 @@ requires = ["hatchling==1.26.3", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "triple-barrier"
+name = "triple-barrier*"
 version = "1.0.1"
 authors = [
     {name="Marcello Chiuminatto", email="mch@thequantick.net"},
@@ -24,8 +24,11 @@ dependencies = [
                 "pyarrow>=16.0",
     ]
 
-[tool.setuptools]
-packages = ["triple_barrier"]
+[tool.setuptools.packages.find]
+include = ["triple_barrier*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [project.urls]
 Homepage = "https://github.com/mchiuminatto/triple_barrier"
