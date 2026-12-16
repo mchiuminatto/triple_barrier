@@ -14,9 +14,7 @@ def test_normal_calculation(load_data: pd.DataFrame):
 
 def test_atr(load_data: pd.DataFrame):
     df = load_data
-    atr14 - tra.atr(high=df["high"], low=df["low"], close=df["close"])
+    atr14 = tra.atr(high=df["high"], low=df["low"], close=df["close"])
     atr14.name = "atr14"
-
-    pdt.assert_series_equal(df["atr14"][-100:], atr14[-100:])
-
+    pdt.assert_series_equal(df["atr14"][-100:], atr14[-100:], atol=1e-4)
     

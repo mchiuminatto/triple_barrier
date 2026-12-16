@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 
+from triple_barrier.utils import count_decimal_series_max
+
 
 ATR_PERIOD: int = 14
 
@@ -31,5 +33,7 @@ def atr(*,
         for i in range(period + 1, len(tr)):
             atr[i] =  ((period - 1) * atr[i - 1] + tr[i])/period
 
-    return pd.Series(atr, index=high.index)
+    atr_series = pd.Series(atr, index=high.index)
+    decimal_places = count_decimal_series_max(high)
+    return atr_series.round(decimal_places)
 
