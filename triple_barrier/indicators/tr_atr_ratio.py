@@ -37,3 +37,23 @@ def atr(*,
     decimal_places = count_decimal_series_max(high)
     return atr_series.round(decimal_places)
 
+
+def tr_atr_prev_ratio(
+        high: pd.Series,
+        low: pd.Series,
+        close:pd.Series,
+        period = ATR_PERIOD
+                      ) -> pd.Series:
+
+    tr = true_range(
+        high=high,
+        low = low,
+        close=close)
+
+    atr_prev = atr(high=high,
+                   low=low,
+                   close=close,
+                   period=ATR_PERIOD).shift(1)
+
+    return tr / atr_prev.where(atr_prev != 0.0)
+
