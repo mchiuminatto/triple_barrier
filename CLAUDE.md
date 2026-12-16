@@ -17,3 +17,8 @@ Python >=3.11, pandas >=2.2, pytest. Existing project, no stack change.
 
 - Multi-currency: yes, one currency pair per call.
 - Multi-tenant, permissions or roles, offline or sync, multi-language: not applicable.
+
+
+## Tests on USer Stories
+
+For all the user stories that you refine with /story, at the and add the tests as checklist to keep track of teh progress in the user story itself. Add the test checklist as a numbered list to make exact reference to each test in future conversations.
