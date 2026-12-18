@@ -1,3 +1,10 @@
+# 1.1.1-rc
+
+## New feature
+
+- Added first proprietary indicator: triple_barrier/indicators/tr_atr_ratio.py. See documentation here: docs/changes/tr-atr-ratio-note.md.
+
+
 # 1.0.1 
 
 ## New features 
@@ -14,7 +21,7 @@
 
 ## Documentation and Examples 
 
-- Ploting examples with oscillators 
+- Plotting examples with oscillators 
 - Added Jupyter notebook to demo plotting from wrapper 
 
  
