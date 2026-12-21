@@ -3,10 +3,14 @@ from datetime import datetime
 
 ROOT_FOLDER = str(pathlib.Path(__file__).parent.resolve().parent.resolve())
 
+# price related column names
+TIME = "time"
 OPEN = "open"
 HIGH = "high"
 LOW = "low"
 CLOSE = "close"
+VOLUME = "volume"
+
 ENTRY = "entry"
 EXIT = "exit"
 

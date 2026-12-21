@@ -3,7 +3,6 @@ import numpy as np
 
 from triple_barrier.utils import count_decimal_series_max
 
-
 ATR_PERIOD: int = 14
 
 def true_range(*,
