@@ -1,6 +1,7 @@
 import pytest
 import pandas as pd
 from pathlib import Path
+
 from triple_barrier import constants as const
 import constants as test_const
 
@@ -19,7 +20,6 @@ COLUMN_NAMES = [
     test_const.ATR
     ]
 
-
 def open_data_file(file_name: str) -> pd.DataFrame:
     file_path = f"{Path(__file__).parent}/{file_name}"
     df = pd.read_csv(
@@ -29,12 +29,11 @@ def open_data_file(file_name: str) -> pd.DataFrame:
         names=COLUMN_NAMES,
         parse_dates=True
     )
-    df["time"] = pd.to_datetime(df["time"])
+
+    df["time"] = pd.to_datetime(df["time"], format="%d-%m-%Y %H:%M:%S.%f")
     df.set_index(["time"], inplace=True)
     df.sort_index(inplace=True)
     return df
-
-
 
 @pytest.fixture(scope="session")
 def load_golden_data() -> pd.DataFrame:

@@ -21,5 +21,3 @@ def test_count_series():
 
     assert count_decimal_series_min(series) == 2
     assert count_decimal_series_max(series) == 4
-
-
