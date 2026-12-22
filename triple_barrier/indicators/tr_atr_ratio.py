@@ -3,7 +3,6 @@ import numpy as np
 
 from triple_barrier.utils import count_decimal_series_max
 
-
 ATR_PERIOD: int = 14
 
 def true_range(*,
@@ -34,8 +33,8 @@ def atr(*,
             atr[i] =  ((period - 1) * atr[i - 1] + tr[i])/period
 
     atr_series = pd.Series(atr, index=high.index)
-    decimal_places = count_decimal_series_max(high)
-    return atr_series.round(decimal_places)
+
+    return atr_series
 
 
 def tr_atr_prev_ratio(
@@ -53,7 +52,8 @@ def tr_atr_prev_ratio(
     atr_prev = atr(high=high,
                    low=low,
                    close=close,
-                   period=ATR_PERIOD).shift(1)
+                   period=period).shift(1)
 
-    return tr / atr_prev.where(atr_prev != 0.0)
+    tr_atr_series = tr / atr_prev.where(atr_prev != 0.0)
+    return tr_atr_series
 

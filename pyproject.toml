@@ -3,8 +3,8 @@ requires = ["hatchling==1.26.3", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "triple-barrier*"
-version = "1.1.1-rc1"
+name = "triple-barrier"
+version = "1.1.1"
 authors = [
     {name="Marcello Chiuminatto", email="mch@thequantick.net"},
 ]
